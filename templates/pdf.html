@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+
+<style>
+html, body {
+    height: 100%;
+}
+
+body {
+    font-family: DejaVu Sans, Arial;
+    padding: 30px 50px;
+    color: #222;
+}
+
+/* HEADER */
+.header {
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 12px;
+    margin-bottom: 25px;
+}
+
+.logo {
+    width: 120px;
+}
+
+.header-text {
+    margin-left: 15px;
+}
+
+.company-name {
+    font-size: 20px;
+    margin: 0;
+    font-weight: bold;
+}
+
+.subtitle {
+    font-size: 15px;
+    color: #555;
+    margin-top: 3px;
+}
+
+/* TITOLI */
+.title {
+    text-align: center;
+    font-size: 20px;
+    margin: 20px 0;
+    letter-spacing: 1px;
+}
+
+/* INFO TOP */
+.info {
+    margin-bottom: 15px;
+    font-size: 13px;
+}
+
+/* SEZIONI */
+.section-title {
+    margin-top: 20px;
+    font-size: 14px;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 5px;
+}
+
+/* BOX */
+.box {
+    border: 1px solid #ddd;
+    padding: 12px;
+    margin-top: 8px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* TOTALE */
+.total {
+    font-size: 18px;
+    font-weight: bold;
+    margin-top: 15px;
+    text-align: right;
+}
+
+/* CONDIZIONI */
+.policy-title {
+    font-size: 13px;
+    margin-top: 25px;
+}
+
+.policy-box {
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* CHIUSURA */
+.closing {
+    margin-top: 40px;
+    font-size: 13px;
+}
+
+.firma {
+    text-align: right;
+    margin-top: 20px;
+    font-size: 11px;
+}
+
+/* FOOTER */
+.footer {
+    position: fixed;
+    bottom: 15px;
+    left: 50px;
+    right: 50px;
+    font-size: 10px;
+    color: #444;
+    text-align: center;
+    border-top: 1px solid #ccc;
+    padding-top: 8px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+
+    <img src="{{ logo }}" class="logo">
+
+    <div class="header-text">
+        <div class="company-name">Salentoways s.r.l.s.</div>
+        <div class="subtitle">Transfer & NCC Services</div>
+    </div>
+
+</div>
+
+<h1 class="title">
+    <span style="font-style: italic;">CONFERMA PRENOTAZIONE</span>
+</h1>
+
+<div class="info">
+    <b>Data prenotazione:</b> {{ data }}<br>
+    <b>N°:</b> {{ numero }}
+</div>
+
+<h3 class="section-title">Cliente</h3>
+<div class="box">{{ cliente }}</div>
+
+<h3 class="section-title">Dettagli prenotazione</h3>
+<div class="box">
+    Nome: {{ nome }}<br>
+    Partenza: {{ partenza }}<br>
+    Destinazione: {{ destinazione }}<br>
+    Data: {{ data_prenotazione }}<br>
+    Orario pick-up: {{ pickup }}<br>
+
+    {% if volo %}
+    Numero volo: {{ volo }}<br>
+    {% endif %}
+
+    Numero passeggeri: {{ passeggeri }}
+</div>
+
+<h3 class="section-title">Costi prenotazione</h3>
+<div class="box">
+    Imponibile: € {{ imponibile }}<br>
+    IVA 10%: € {{ iva }}<br>
+    Modalità di pagamento: {{ pagamento }}
+</div>
+
+<div class="total">
+    TOTALE: € {{ totale }}
+</div>
+
+<h3 class="section-title">Note</h3>
+<div class="box">{{ note }}</div>
+
+<!-- CONDIZIONI -->
+<h3 class="policy-title">Condizioni di cancellazione</h3>
+
+<div class="box policy-box">
+    Le disdette devono essere comunicate entro 24 ore dall’orario concordato per il servizio.<br><br>
+
+    In caso contrario, verrà addebitato l’intero importo del servizio in quanto la prenotazione comporta la pianificazione anticipata del servizio e la rinuncia ad altre richieste.<br><br>
+
+    <i>
+    <b>La presente conferma di prenotazione si intende valida a tutti gli effetti ed il servizio si considera accettato alle condizioni sopra indicate.</b>
+    </i>
+</div>
+
+<!-- CHIUSURA -->
+<div class="closing">
+    Vi ringraziamo per aver scelto Salentoways, il nostro obiettivo è offrirvi un servizio puntuale, confortevole e su misura.
+
+    <div class="firma">
+        <i>Il team Salentoways</i>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+    Salentoways S.r.l.s. - Via Toma 33 - 73010 Veglie (LE) - P.IVA 05345990757<br>
+    Tel: +39 3389373130 | +39 3807954381 - Email: info.salentoways@gmail.com
+</div>
+
+</body>
+</html>

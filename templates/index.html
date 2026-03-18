@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Prenotazione NCC</title>
+
+<style>
+body {
+    font-family: Arial;
+    background-color: #f5f5f5;
+    padding: 30px;
+}
+
+/* CONTENITORE */
+.container {
+    max-width: 700px;
+    margin: auto;
+    background: white;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+/* HEADER */
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.header h2 {
+    margin: 0;
+}
+
+/* FORM */
+.form-group {
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+/* BOTTONE */
+button {
+    width: 100%;
+    padding: 12px;
+    background-color: black;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #333;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="header">
+        <h2>Nuova Prenotazione</h2>
+        <img src="{{ url_for('static', filename='logo.png') }}" width="120">
+    </div>
+
+    <form method="POST">
+
+        <div class="form-group">
+            <label>Cliente (Struttura)</label>
+            <input type="text" name="cliente" required>
+        </div>
+
+        <div class="form-group">
+            <label>Nome cliente</label>
+            <input type="text" name="nome" required>
+        </div>
+
+        <div class="form-group">
+            <label>Partenza</label>
+            <input type="text" name="partenza" required>
+        </div>
+
+        <div class="form-group">
+            <label>Destinazione</label>
+            <input type="text" name="destinazione" required>
+        </div>
+
+        <div class="form-group">
+            <label>Data</label>
+            <input type="date" name="data_prenotazione" required>
+        </div>
+
+        <div class="form-group">
+            <label>Pick-up</label>
+            <input type="text" name="pickup" required>
+        </div>
+
+        <div class="form-group">
+            <label>Numero volo</label>
+            <input type="text" name="volo">
+        </div>
+
+        <div class="form-group">
+            <label>Numero passeggeri</label>
+            <input type="text" name="passeggeri" required>
+        </div>
+
+        <div class="form-group">
+            <label>Prezzo (€)</label>
+            <input type="text" name="prezzo" required>
+        </div>
+
+        <div class="form-group">
+            <label>Modalità di pagamento</label>
+            <select name="pagamento" required>
+                <option value="Bonifico">Bonifico</option>
+                <option value="Fattura differita">Fattura differita</option>
+                <option value="Contanti">Contanti</option>
+                <option value="POS">POS</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Note</label>
+            <textarea name="note" rows="4"></textarea>
+        </div>
+
+        <button type="submit">Genera PDF</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

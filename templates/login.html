@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Accesso - Salentoways</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    font-family: Arial;
+    background: #f0f0f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* BOX */
+.container {
+    width: 100%;
+    max-width: 350px;
+    background: white;
+    padding: 30px 25px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+/* LOGO */
+.logo {
+    width: 120px;
+    margin-bottom: 10px;
+}
+
+/* TITOLO */
+h2 {
+    margin: 15px 0 5px 0;
+}
+
+/* SOTTOTITOLO */
+.subtitle {
+    font-size: 13px;
+    color: #777;
+    margin-bottom: 15px;
+}
+
+/* INPUT */
+input {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+/* BUTTON */
+button {
+    width: 100%;
+    padding: 12px;
+    background: black;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    margin-top: 10px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+button:hover {
+    background: #333;
+}
+
+/* FOOTER */
+.footer {
+    margin-top: 18px;
+    font-size: 12px;
+    color: #777;
+    line-height: 1.4;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <img src="{{ url_for('static', filename='logo.png') }}" class="logo">
+
+    <h2>Accesso</h2>
+    <div class="subtitle">Sistema gestione prenotazioni</div>
+
+    <form method="POST">
+        <input type="text" name="username" placeholder="Utente" required>
+        <input type="password" name="password" placeholder="Password" required>
+        <button type="submit">Entra</button>
+    </form>
+
+    <div class="footer">
+        © 2026 Salentoways s.r.l.s.<br>
+        All rights reserved · Internal Management System
+    </div>
+
+</div>
+
+</body>
+</html>
